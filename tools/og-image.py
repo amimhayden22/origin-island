@@ -3,7 +3,7 @@
 #
 # Pakai: python3 tools/og-image.py <folder-font>
 # Folder font berisi LeagueSpartan[wght].ttf dan PlusJakartaSans[wght].ttf dari github.com/google/fonts (OFL).
-# Hasil: docs/assets/og-image.png. Butuh Pillow.
+# Hasil: docs/assets/og-image.png dan docs/assets/ogin/app-icon.png. Butuh Pillow.
 import json
 import random
 import sys
@@ -14,6 +14,7 @@ from PIL import Image, ImageDraw, ImageFont
 ROOT = Path(__file__).resolve().parents[1]
 FONTS = Path(sys.argv[1] if len(sys.argv) > 1 else ".")
 OUT = ROOT / "docs/assets/og-image.png"
+ICON = ROOT / "docs/assets/ogin/app-icon.png"
 
 W, H = 1200, 630
 BG = "#0E0C10"        # --bg-page (tema gelap)
@@ -47,10 +48,10 @@ def sparkle(d, cx, cy, s, color):
     d.polygon(pts, fill=color)
 
 
-def ogin(d, cx, cy, px):
+def ogin(d, cx, cy, px, state=OGIN_STATE, frame=OGIN_FRAME):
     data = json.loads((ROOT / "icons/ogin-pixel.json").read_text())
     pal = data["palette"]
-    grid = data["states"][OGIN_STATE]["frames"][OGIN_FRAME]
+    grid = data["states"][state]["frames"][frame]
     # pusatkan menurut piksel yang terisi, bukan kotak 16x16
     cells = [(x, y) for y, row in enumerate(grid) for x, c in enumerate(row) if c != "."]
     xs, ys = [x for x, _ in cells], [y for _, y in cells]
@@ -100,6 +101,18 @@ def main():
     img.alpha_composite(layer)
     img.convert("RGB").save(OUT, optimize=True)
     print(f"og-image: {OUT.relative_to(ROOT)}")
+    app_icon()
+
+
+def app_icon():
+    # Ikon aplikasi 256x256 (apple-touch-icon): Ogin siaga di kotak tinta, seperti pil Island.
+    size, px = 256, 12
+    img = Image.new("RGBA", (size, size), (0, 0, 0, 0))
+    d = ImageDraw.Draw(img)
+    d.rounded_rectangle([0, 0, size - 1, size - 1], radius=56, fill=INK)
+    ogin(d, size // 2, size // 2, px, state="idle", frame=0)
+    img.save(ICON, optimize=True)
+    print(f"app-icon: {ICON.relative_to(ROOT)}")
 
 
 if __name__ == "__main__":
