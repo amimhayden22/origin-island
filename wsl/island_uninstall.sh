@@ -13,7 +13,7 @@ APP_WIN="$(wslpath -w "$APP_WSL")"
 STARTUP_WSL="$(wslpath "$(win_env APPDATA)")/Microsoft/Windows/Start Menu/Programs/Startup"
 HOOK_DIR="$HOME/.claude/island"
 
-echo "==> Menghentikan island di $APP_WIN"
+echo "==> Menghentikan Origin Island di $APP_WIN"
 # Hanya proses yang menjalankan island.ps1 dari folder ini (bukan semua proses PowerShell).
 patterns="'*$APP_WIN\\island.ps1*'"
 [[ $# -eq 0 ]] && patterns="$patterns, '*ClaudeIsland\\island.ps1*'"   # sisa versi lama

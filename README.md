@@ -5,7 +5,7 @@
 Pil kecil di atas layar ini memberi tahu saat Claude selesai, butuh izin, atau gagal. Pemakaian kuota juga
 selalu terlihat, jadi Anda tidak perlu terus mengecek terminal.
 
-Dibuat oleh **[Gus Khamim](https://guskhamim.com)** · [Situs resmi](https://amimhayden22.github.io/origin-island/)
+Dibuat oleh **[Gus Khamim](https://guskhamim.com)** · [Situs resmi](https://island.theoriginproject.id/)
 
 ![Claude selesai](docs/done.png)
 

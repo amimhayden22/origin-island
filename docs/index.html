@@ -8,7 +8,9 @@
   <meta property="og:title" content="Origin Island">
   <meta property="og:description" content="Notifikasi ala Dynamic Island untuk Claude Code di Windows.">
   <meta property="og:type" content="website">
-  <meta property="og:image" content="img/done.png">
+  <meta property="og:url" content="https://island.theoriginproject.id/">
+  <meta property="og:image" content="https://island.theoriginproject.id/img/done.png">
+  <link rel="canonical" href="https://island.theoriginproject.id/">
   <link rel="icon" href="assets/ogin/ogin-idle.gif" type="image/gif">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -470,22 +472,29 @@
 /* Tahun hak cipta selalu tahun berjalan (angka di HTML hanya cadangan bila JavaScript mati). */
 (function () { var y = document.querySelector("[data-year]"); if (y) y.textContent = new Date().getFullYear(); })();
 
-/* Jumlah star GitHub (API publik, disimpan sementara di sesi supaya tidak meminta berulang). */
+/* Jumlah star GitHub. API publik dibatasi 60 permintaan/jam per IP, jadi angkanya disimpan
+   di localStorage 1 jam; bila API menolak (403), angka terakhir yang diketahui tetap tampil. */
 (function () {
   var el = document.querySelector("[data-gh-stars]"); if (!el) return;
+  var KEY = "gh-stars", TTL = 60 * 60 * 1000;
   function show(n) {
     n = Number(n);
     el.textContent = n >= 1000 ? (n / 1000).toFixed(1).replace(/\.0$/, "").replace(".", ",") + "rb" : String(n);
     el.parentNode.hidden = false;
     el.closest("a").setAttribute("aria-label", "Repositori GitHub, " + n + " bintang");
   }
-  try { var c = sessionStorage.getItem("gh-stars"); if (c !== null) { show(c); return; } } catch (e) {}
+  var cached = null;
+  try { cached = JSON.parse(localStorage.getItem(KEY)); } catch (e) {}
+  if (cached && typeof cached.n === "number") {
+    show(cached.n);
+    if (Date.now() - cached.t < TTL) return;
+  }
   fetch("https://api.github.com/repos/amimhayden22/origin-island")
     .then(function (r) { return r.ok ? r.json() : null; })
     .then(function (d) {
       if (!d || typeof d.stargazers_count !== "number") return;
       show(d.stargazers_count);
-      try { sessionStorage.setItem("gh-stars", d.stargazers_count); } catch (e) {}
+      try { localStorage.setItem(KEY, JSON.stringify({ n: d.stargazers_count, t: Date.now() })); } catch (e) {}
     })
     .catch(function () {});
 })();

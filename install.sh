@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # Pasang Origin Island: aplikasi Windows + hook Claude Code di WSL.
-# Island hanya berjalan selama WSL hidup: dinyalakan saat terminal WSL / Claude Code dipakai,
+# Origin Island hanya berjalan selama WSL hidup: dinyalakan saat terminal WSL / Claude Code dipakai,
 # dan keluar sendiri setelah WSL berhenti.
 set -euo pipefail
 
@@ -84,7 +84,7 @@ python3 "$HERE/wsl/settings_hooks.py" install \
 # yang sedang berjalan bisa membuatnya lagi.
 rm -rf "$OLD_APP_WSL"
 
-echo "==> Menyalakan island otomatis saat terminal WSL dibuka (~/.bashrc)"
+echo "==> Menyalakan Origin Island otomatis saat terminal WSL dibuka (~/.bashrc)"
 sed -i '/# >>> claude-island >>>/,/# <<< claude-island <<</d; /# >>> origin-island >>>/,/# <<< origin-island <<</d' "$BASHRC"
 cat >> "$BASHRC" <<EOF
 # >>> origin-island >>>
